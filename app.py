@@ -14,18 +14,18 @@ st.markdown(
 )
 pages = [
     "Executive overview",
-    "Upload & ingestion",
+    "Upload data",
     "Data quality",
     "Cleaning",
     "Sales",
     "Customers",
     "Products",
-    "Anomalies",
+    "Unusual sales",
     "Reports & exports",
     "Team review",
 ]
 st.sidebar.title("DataPulse")
-page = st.sidebar.radio("Commerce intelligence", pages)
+page = st.sidebar.radio("Choose a page", pages)
 up = st.sidebar.file_uploader("Replace dataset", type=["zip", "csv", "xlsx"])
 
 
@@ -69,8 +69,8 @@ try:
         if page == pages[2]:
             st.dataframe(l, hide_index=True, height=560)
         else:
-            st.write("Compare a source row with its standardized values.")
-            idx = st.number_input("Row index", 0, len(raw) - 1)
+            st.write("See what changed after cleaning the data.")
+            idx = st.number_input("Row number (starts at 0)", 0, len(raw) - 1)
             st.dataframe(
                 pd.DataFrame(
                     {
@@ -133,7 +133,7 @@ if page == pages[0]:
     cols = st.columns(4)
     for box, key, val in zip(
         cols,
-        ["Orders", "Delivered sales", "Late share", "Canceled"],
+        ["Orders", "Delivered sales", "Late deliveries", "Canceled"],
         [
             f"{len(d):,}",
             f"R$ {d.sales.sum():,.0f}" if d.sales.count() else "N/A",
@@ -145,7 +145,7 @@ if page == pages[0]:
     t = a["Delivery"].set_index("timing")
     if len(t) == 2 and t.rating.count() == 2:
         st.info(
-            f"Rated deliveries  •  On time {t.loc['On time','rating']:.2f} / 5     •     Late {t.loc['Late','rating']:.2f} / 5     •     Check regional differences before attributing cause."
+            f"Rated deliveries  •  On time {t.loc['On time','rating']:.2f} / 5     •     Late {t.loc['Late','rating']:.2f} / 5     •     Compare regions to see where delays were more common."
         )
     left, right = st.columns([3, 2])
     with left:
@@ -153,7 +153,7 @@ if page == pages[0]:
     with right:
         chart(a["Region"].head(8), "region", "sales", "Leading regions · R$")
     st.caption(
-        "Late share uses dated deliveries. Sales exclude freight. Edge months may be incomplete."
+        "The late rate only includes orders with both delivery dates. Sales exclude shipping. The first and last months may be incomplete."
     )
     st.dataframe(a["Delivery"], hide_index=True)
 elif page == pages[4]:
@@ -161,7 +161,7 @@ elif page == pages[4]:
         m,
         "month",
         ["sales", "prior_3"],
-        "Sales vs prior three observed months · R$",
+        "Sales vs the average of the last three months with data · R$",
         True,
     )
     for key in ["Monthly", "Region", "Payment"]:
@@ -177,15 +177,15 @@ elif page == pages[5]:
     st.dataframe(a["Customers"])
     st.dataframe(a["Delivery"])
 elif page == pages[6]:
-    st.caption("Whole basket credited to its highest-value category.")
+    st.caption("Each order counts toward the category the customer spent the most on.")
     chart(a["Category"].head(10), "category", "sales", "Top categories · R$")
     st.dataframe(a["Category"])
 elif page == pages[7]:
     st.write(
-        "Review partial periods and campaigns for large moves. Check high baskets against quantities. Flags alone cannot establish fraud."
+        "A sale or a month with missing data can explain a big change. For expensive orders, check how many items the customer bought."
     )
     st.dataframe(m[m.flag != ""], hide_index=True)
-    st.write("Order value above Q3 + 1.5 × IQR across the import")
+    st.write("Orders with unusually high prices compared with the full file")
     st.dataframe(d[d.high_value].head(500))
 elif page == pages[9]:
     from review import panel
@@ -195,7 +195,7 @@ else:
     for line in summary(d, a, l, h):
         st.write(line)
     st.caption(
-        "Audit and held rows cover the entire import. Other downloads reflect filters."
+        "The data checks and rows set aside cover the full file. Other downloads use your filters."
     )
     for name, data in export(d, a, l, h).items():
         st.download_button(name, data, name)

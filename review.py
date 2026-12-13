@@ -67,7 +67,7 @@ def brief(p):
         p["question"],
         f"Purchase dates {p['from']} to {p['through']} · {p['regions']} regions · {p['categories']} categories",
         f"{p['orders']:,} orders · Sales {sales} · {p['late']:,} late out of {p['timed']:,} timed ({rate})",
-        "Confirm filter scope, timing denominator and partial months. Record the decision and next action.",
+        "Check the filters, how many deliveries had dates and whether any months are incomplete. Write down your decision and the next step.",
     ]
     return "\n\n".join(
         rows
@@ -82,7 +82,7 @@ def panel(st, d):
     from datetime import timedelta
 
     st.write(
-        "Share an aggregate snapshot with a reviewer. Only include information appropriate for the recipient."
+        "Share a summary without individual order details. Add a question and choose who should check the report."
     )
     upload = st.file_uploader("Continue a review from JSON", type="json")
     try:
@@ -104,7 +104,7 @@ def panel(st, d):
         if not p:
             return
         st.caption(
-            "The snapshot stays fixed when dashboard filters change. Names are self-reported. Use GitHub for identity and access controls."
+            "Changing filters will not change this saved report. Anyone can type a name here. Use GitHub to confirm who reviewed it."
         )
         if p["status"] != "Approved":
             with st.form("decision"):

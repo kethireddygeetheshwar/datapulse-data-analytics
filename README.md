@@ -1,7 +1,13 @@
 # DataPulse
-### Where should the delivery team investigate first?
+DataPulse helps you check online orders, compare sales and see how customers rated their deliveries. I built it with Python, SQL and Streamlit, with AI coding help. The code is on GitHub. You can run the app on your computer.
 
-Of 96,470 Olist deliveries with usable dates, **6,534 arrived late**. Rated late deliveries averaged **2.27/5**, compared with **4.29/5** for on-time deliveries. Start with Rio de Janeiro. Its 12.1% late rate across 12,350 timed deliveries warrants a closer look at routes and promised lead times. São Paulo recorded 4.5% across 40,494. Compare similar baskets and purchase months before drawing conclusions about service quality.
+### Did customers give lower ratings when orders arrived late?
+
+I checked 99,441 orders from Olist. Of the 96,470 deliveries with both a promised date and an actual delivery date, **6,534 arrived late**.
+
+Customers rated 95,824 of those deliveries. Late deliveries averaged **2.27 out of 5**, compared with **4.29** for on-time deliveries.
+
+I would look at Rio de Janeiro first. There, 12.1% of deliveries were late, compared with 4.5% in São Paulo. To understand the difference, I would compare similar orders placed in the same month.
 
 ![Executive dashboard with Olist data](docs/overview.png)
 
@@ -18,18 +24,18 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The default **synthetic** dataset contains 250 rows, including deliberate errors. In Cleaning, inspect row 4 to see an invalid amount masked. Rows 0 and 1 share an ID and row 3 has an invalid purchase date. All three remain available for correction.
+The app starts with 250 made-up orders so you can try it without downloading anything. Open Cleaning and choose row 4. The app leaves the price blank because the file contains text instead of a number. It sets aside rows 0 and 1 because they share an order ID, and row 3 because the date is invalid.
 
 For the case study, download the original [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and upload its ZIP via **Replace dataset**. Credit to Olist, CC BY-NC-SA 4.0. Screenshots and findings are derived from the dataset. No source archive is committed.
 
 ## Two-minute walkthrough
 
-**[Excel dashboard and remote review guide](docs/review.md)** · Compare regions with a live threshold, then pass an aggregate report to a reviewer. Use Team review to request changes, resubmit and approve. The sample workbook is available [here](docs/DataPulse_Excel.xlsx).
+**[Excel dashboard and remote review guide](docs/review.md)** · Choose a limit for late deliveries, compare regions and share the results. Use Team review to request changes or approve a report. The sample workbook is available [here](docs/DataPulse_Excel.xlsx).
 
 1. Verify 99,441 source orders and 625 cancellations. Open Data quality to see why 775 missing amounts were kept unknown.
-2. Select region `rj`, note the late share, then compare `sp` alone. Clear filters before using national totals.
-3. In Sales, compare November 2017 with the prior three observed months. Check order volume before calling the jump an anomaly. Products ranks dominant categories and Customers counts repeat purchases.
-4. Export the Excel workbook. Change B4 to rj and D4 to 8%. Compare the flagged months with sp. Create a Team review handoff with your decision question and filter scope.
+2. Select region `rj`, note the percentage of late deliveries, then compare `sp` alone. Clear filters before using national totals.
+3. In Sales, compare November 2017 with the previous three months with data. Check whether more people placed orders that month. Products shows which categories sold the most. Customers shows how often people ordered.
+4. Export the Excel workbook. Change B4 to rj and D4 to 8%. Compare the flagged months with sp. In Team review, write down which filters you used and what you want someone to check.
 
 ![Quality audit](docs/quality.png)
 ![Sales trend](docs/sales.png)
@@ -57,4 +63,4 @@ flowchart LR
   H --> J[Excel / PDF / CSV]
 ```
 
-Developed with AI coding assistance. The figures above can be reproduced from the public archive.
+To check the numbers above, use the original Olist ZIP without any filters.
