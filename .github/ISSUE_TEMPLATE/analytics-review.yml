@@ -1,0 +1,32 @@
+name: Analytics review
+description: Request an independent check of a DataPulse snapshot
+title: "[Review] "
+body:
+  - type: input
+    id: snapshot
+    attributes:
+      label: Snapshot ID and due date
+    validations:
+      required: true
+  - type: input
+    id: people
+    attributes:
+      label: Analyst and reviewer
+      description: List the two responsible roles. Use the assigned reviewer for sign-off.
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: Decision question and aggregate findings
+      description: Paste sanitized review notes. Never attach customer records or private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Review checklist
+      options:
+        - label: Confirm the date range, filter scope and underlying order count.
+        - label: Compare the late share and sales with source totals.
+        - label: Record a decision, rationale and next action in the discussion.

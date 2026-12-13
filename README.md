@@ -24,10 +24,12 @@ For the case study, download the original [Brazilian E-Commerce Public Dataset b
 
 ## Two-minute walkthrough
 
+**[Excel dashboard and remote review guide](docs/review.md)** · Compare regions with a live threshold, then pass an aggregate report to a reviewer. Use Team review to request changes, resubmit and approve. The sample workbook is available [here](docs/DataPulse_Excel.xlsx).
+
 1. Verify 99,441 source orders and 625 cancellations. Open Data quality to see why 775 missing amounts were kept unknown.
 2. Select region `rj`, note the late share, then compare `sp` alone. Clear filters before using national totals.
 3. In Sales, compare November 2017 with the prior three observed months. Check order volume before calling the jump an anomaly. Products ranks dominant categories and Customers counts repeat purchases.
-4. Export the Excel workbook for analysis and PDF for a decision meeting. Record the selected filters alongside the reports.
+4. Export the Excel workbook. Change B4 to rj and D4 to 8%. Compare the flagged months with sp. Create a Team review handoff with your decision question and filter scope.
 
 ![Quality audit](docs/quality.png)
 ![Sales trend](docs/sales.png)

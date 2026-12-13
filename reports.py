@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 from reportlab.pdfgen.canvas import Canvas
 from openpyxl.styles import PatternFill, Font
+from workbook import enhance
 
 
 def summary(d, a, log, held):
@@ -103,6 +104,7 @@ def export(d, a, log, held):
                         cell.number_format = "0.0%"
                     elif isinstance(cell.value, float):
                         cell.number_format = "#,##0.00"
+        enhance(w.book, d, safe)
     return {
         "Brief.pdf": pdf.getvalue(),
         "Commerce.xlsx": book.getvalue(),

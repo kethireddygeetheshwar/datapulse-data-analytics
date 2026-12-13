@@ -22,6 +22,7 @@ pages = [
     "Products",
     "Anomalies",
     "Reports & exports",
+    "Team review",
 ]
 st.sidebar.title("DataPulse")
 page = st.sidebar.radio("Commerce intelligence", pages)
@@ -186,6 +187,10 @@ elif page == pages[7]:
     st.dataframe(m[m.flag != ""], hide_index=True)
     st.write("Order value above Q3 + 1.5 × IQR across the import")
     st.dataframe(d[d.high_value].head(500))
+elif page == pages[9]:
+    from review import panel
+
+    panel(st, d)
 else:
     for line in summary(d, a, l, h):
         st.write(line)
