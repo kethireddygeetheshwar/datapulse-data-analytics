@@ -1,5 +1,10 @@
 # DataPulse
-DataPulse helps you check online orders, compare sales and see how customers rated their deliveries. I built it with Python, SQL and Streamlit, with AI coding help. The code is on GitHub. You can run the app on your computer.
+
+**[Open the live dashboard ↗](https://kethireddygeetheshwar.github.io/datapulse-data-analytics/)** · [Excel report](docs/DataPulse_Excel.xlsx) · [Test results](docs/tests.md)
+
+Explore 99,441 online orders from Brazil. Choose a region and year, compare sales and delivery times, then download the filtered results as a CSV. No sign-in or installation is needed.
+
+[![Live dashboard showing monthly sales, late deliveries and customer ratings for Brazil](docs/live-overview.png)](https://kethireddygeetheshwar.github.io/datapulse-data-analytics/)
 
 ### Did customers give lower ratings when orders arrived late?
 
@@ -9,7 +14,17 @@ Customers rated 95,824 of those deliveries. Late deliveries averaged **2.27 out 
 
 I would look at Rio de Janeiro first. There, 12.1% of deliveries were late, compared with 4.5% in São Paulo. To understand the difference, I would compare similar orders placed in the same month.
 
-![Executive dashboard with Olist data](docs/overview.png)
+### Rio de Janeiro delivery results
+
+Select **RJ** and **Late %** to see when delays were most common. Of 12,350 deliveries with dates, 1,495 arrived late.
+
+![Rio de Janeiro monthly late rates and customer ratings](docs/live-delivery.png)
+
+## What runs online
+
+The GitHub Pages dashboard reads monthly totals by region. The Excel link downloads the full workbook. The CSV follows the selected filters. No individual customer or order IDs are in the public dashboard data.
+
+The Python and Streamlit app below also supports custom uploads, data cleaning, PDF exports and team reviews. To refresh the public totals, run `python publish_summary.py data/olist.zip` from the repository root and publish the updated `docs/orders.json`. Built with AI coding assistance.
 
 ## Run locally
 
