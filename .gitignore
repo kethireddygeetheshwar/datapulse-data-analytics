@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env*
+.streamlit/secrets.toml
+*.zip
+*.db
+*.csv
+!demo.csv
+*.xlsx
+reports/
+data/
+*.log
